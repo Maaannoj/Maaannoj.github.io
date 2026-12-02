@@ -1,0 +1,56 @@
+/* =========================================================================
+   App screens, drawn in HTML with sample data.
+   Each screen is designed at real size (phone 390 wide, TV and desktop
+   1280 wide) in em units, then scaled to its frame with container units.
+   ========================================================================= */
+.dev{position:relative;font-family:"Mona Sans",system-ui,sans-serif;font-stretch:100%;line-height:1.3;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased}
+.dev .scr{position:relative;overflow:hidden;container-type:inline-size}
+.dev .ui{position:absolute;inset:0;color:#eee}
+.dev h3,.dev h4,.dev h5,.dev p,.dev ul{margin:0;padding:0;font-stretch:100%;letter-spacing:0;text-wrap:initial;max-width:none}
+.dev ul{list-style:none}
+.dev b{font-weight:700}
+
+/* frames */
+.phone{width:100%;aspect-ratio:390/844;background:#0a0a0c;border-radius:13.5%/6.3%;padding:3.3%;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 2px 0 1px #2a2a2e,0 40px 80px -30px rgba(0,0,0,.55)}
+.phone .scr{height:100%;border-radius:11%/5.1%}
+.phone .ui{font-size:calc(100cqw / 24.375)}
+.phone::after{content:"";position:absolute;top:4.9%;left:50%;width:29%;height:3.5%;transform:translateX(-50%);background:#000;border-radius:99px;z-index:2}
+.tv{width:100%;aspect-ratio:16/9;background:#0b0b0d;padding:.9%;border-radius:1.4%;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 40px 80px -30px rgba(0,0,0,.55)}
+.tv .scr{height:100%;border-radius:.6%}
+.tv .ui{font-size:calc(100cqw / 80)}
+.win{width:100%;background:#0e0f11;border-radius:10px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 80px -30px rgba(0,0,0,.55)}
+.win .wbar{display:flex;align-items:center;height:2.5em;padding-left:1.1em;background:#232528;font-size:calc(100cqw / 80);color:#a4a8b0}
+.win .wbar b{font-weight:500;font-size:.95em;margin-right:auto}
+.win .wbar span{width:3.4em;height:100%;position:relative}
+.win .wbar span::before,.win .wbar span::after{content:"";position:absolute;left:50%;top:50%;background:#a4a8b0}
+.win .wbar .mn::before{width:.9em;height:1px;transform:translate(-50%,0)}
+.win .wbar .mx::before{width:.75em;height:.75em;background:none;border:1px solid #a4a8b0;transform:translate(-50%,-50%)}
+.win .wbar .cl::before,.win .wbar .cl::after{width:1em;height:1px;transform:translate(-50%,0) rotate(45deg)}
+.win .wbar .cl::after{transform:translate(-50%,0) rotate(-45deg)}
+.win .scr{aspect-ratio:1280/780}
+.win .ui{font-size:calc(100cqw / 80)}
+
+/* waiting for real screenshots */
+.pend{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9em;background:radial-gradient(60% 50% at 50% 45%,color-mix(in srgb,var(--pa) 22%,#0b0b0d),#0b0b0d 70%);color:#fff;text-align:center;padding:2em}
+.pend b{font-size:2.3em;font-weight:700;color:var(--pa);letter-spacing:.02em}
+.pend span{font-size:.95em;opacity:.75}
+.pend-bar{display:block;width:60%;max-width:14em;height:.7em;border:2px solid rgba(255,255,255,.35);padding:2px}
+.pend-bar i{display:block;height:100%;width:100%;background:var(--pa);transform-origin:0 50%;animation:pendfill 2.4s steps(12) infinite}
+@keyframes pendfill{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.tv .pend,.win .pend{font-size:2em}
+
+/* real screenshots in a phone frame */
+.phone.shot{aspect-ratio:390/858}
+.phone.shot::after{top:3.25%;height:3.1%;width:28%}
+.phone.shot .scr{background:var(--bar);display:flex;flex-direction:column}
+.phone.shot .sbar{flex:none;height:12.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 8% 0 11%;color:var(--bink);font-size:4.1cqw}
+.phone.shot .sbar b{font-weight:650}
+.phone.shot .sbar span{display:flex;gap:1.2cqw;align-items:flex-end}
+.phone.shot .sbar i{display:block;width:1.3cqw;background:currentColor;border-radius:1px}
+.phone.shot .sbar i:nth-child(1){height:1.6cqw}.phone.shot .sbar i:nth-child(2){height:2.4cqw}.phone.shot .sbar i:nth-child(3){height:3.2cqw}
+.phone.shot img{display:block;width:100%;height:auto;flex:none}
+
+/* real screenshots in TV and desktop frames */
+.tv.shot .scr{background:#000}
+.tv.shot img,.win.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.win.shot .scr{background:#000}

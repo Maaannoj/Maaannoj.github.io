@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manoj Pawar</title>
+<meta name="description" content="Manoj Pawar is a business graduate and lifelong gamer who builds real software with AI. Projects, experience and resume.">
+<meta name="theme-color" content="#1d2bd6">
+<meta property="og:title" content="Manoj Pawar">
+<meta property="og:description" content="I don't write code. I build software anyway.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%231d2bd6'/%3E%3Cpath fill='%23ffd43b' d='M1 2h1v4H1zM6 2h1v4H6zM2 3h1v1H2zM5 3h1v1H5zM3 4h2v1H3z'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('mp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var p=localStorage.getItem('mp-pal');if(/^(black|red|green|purple|orange|pink)$/.test(p))document.documentElement.setAttribute('data-pal',p)}catch(e){}</script>
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/mocks.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="cheatfx" x="0" y="0" width="100%" height="100%"><feFlood x="3" y="3" width="1" height="1"/><feComposite width="6" height="6"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="3"/></filter>
+</svg>
+
+<!-- boot screen -->
+<div class="loader px" id="loader" aria-hidden="true">
+  <div class="ld-log" id="ld-log"></div>
+  <div class="ld-bot">
+    <div class="ld-num" id="ld-num">000</div>
+    <div class="ld-side">
+      <div class="ld-bar" id="ld-bar"></div>
+      <button class="ld-skip" id="ld-skip" type="button">Press any key to skip</button>
+    </div>
+  </div>
+</div>
+<canvas class="pxfx" id="pxfx" aria-hidden="true"></canvas>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+
+<!-- nav -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="wm" href="#" data-home="top" aria-label="Manoj Pawar, go to the top of the home page"><svg class="m" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><rect width="9" height="9" style="fill:var(--hero)"/><path style="fill:var(--yellow)" d="M1 1h1v7H1zM7 1h1v7H7zM2 2h1v1H2zM6 2h1v1H6zM3 3h1v1H3zM5 3h1v1H5zM4 4h1v1H4z"/></svg><span>Manoj Pawar</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#work" data-go="work">Work</a>
+      <a href="#about" data-go="about">About</a>
+      <a href="#experience" data-go="experience">Experience</a>
+      <a href="#resume" data-route="resume">Resume</a>
+    </nav>
+    <div class="pal" id="pal">
+      <button class="ibtn pal-btn" id="pal-btn" type="button" aria-label="Change the colour palette" aria-expanded="false" aria-controls="pal-pop"><span class="sw" aria-hidden="true"><i style="background:var(--hero)"></i><i style="background:var(--yellow)"></i><i style="background:var(--yellow)"></i><i style="background:var(--hero)"></i></span></button>
+      <div class="pal-pop" id="pal-pop" role="group" aria-label="Colour palettes"><button type="button" data-pal="blue" style="--c:#1d2bd6;--a:#ffd43b" aria-label="Blue" title="Blue" aria-pressed="false"></button><button type="button" data-pal="black" style="--c:#0e0e0e;--a:#ffd43b" aria-label="Black" title="Black" aria-pressed="false"></button><button type="button" data-pal="red" style="--c:#d7192e;--a:#ffe7c4" aria-label="Red" title="Red" aria-pressed="false"></button><button type="button" data-pal="green" style="--c:#0d7a3e;--a:#c8ff3d" aria-label="Green" title="Green" aria-pressed="false"></button><button type="button" data-pal="purple" style="--c:#6a2bd9;--a:#ff8ad8" aria-label="Purple" title="Purple" aria-pressed="false"></button><button type="button" data-pal="orange" style="--c:#ec5a13;--a:#fff0a8" aria-label="Orange" title="Orange" aria-pressed="false"></button><button type="button" data-pal="pink" style="--c:#e3207f;--a:#ffd43b" aria-label="Pink" title="Pink" aria-pressed="false"></button></div>
+    </div>
+    <button class="ibtn theme-btn" id="theme-btn" type="button" aria-label="Switch between light and dark mode">
+      <svg class="sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 0h2v2H7zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1H6zM5 5h6v6H5zM6 11h4v1H6zM4 6h1v4H4zM11 6h1v4h-1z"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v1H4zM3 3h3v1H3zM2 4h4v1H2zM2 5h4v1H2zM2 6h4v1H2zM1 7h6v1H1zM1 8h7v1H1zM2 9h7v1H2zM13 9h1v1H13zM2 10h12v1H2zM2 11h12v1H2zM3 12h10v1H3zM4 13h8v1H4zM7 14h2v1H7z"/></svg>
+    </button>
+    <a class="btn blue" href="#contact" data-go="contact">Email me</a>
+    <button class="ibtn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
+      <svg class="bars" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg><svg class="x" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM9 9h2v2H9zM11 11h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mmenu" id="mmenu">
+  <a href="#work" data-go="work">Work</a>
+  <a href="#about" data-go="about">About</a>
+  <a href="#skills" data-go="skills">Skills</a>
+  <a href="#experience" data-go="experience">Experience</a>
+  <a href="#resume" data-route="resume">Resume</a>
+  <a href="#contact" data-go="contact">Contact</a>
+  <div class="mm-foot" data-socials></div>
+</div>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<div class="view on" id="v-home">
+
+  <section class="hero" id="top" aria-label="Introduction">
+    <canvas id="trail" aria-hidden="true"></canvas>
+    <div class="hero-meta px"><span>Bengaluru, <span id="clock">India</span></span><span>Portfolio, 2026</span></div>
+    <div class="hero-grid">
+      <p class="hero-say" data-reveal="hero">I don't write code. I build software anyway.</p>
+      <div class="hero-side" data-up="hero">
+        <p>I'm a business graduate and lifelong gamer who builds real apps with AI. By day I'm in the CTO Office at Mindsprint, keeping leadership's work moving.</p>
+        <div class="acts">
+          <a class="btn solid" href="#work" data-go="work">See what I've built</a>
+          <a class="btn" href="#resume" data-route="resume">Read my resume</a>
+        </div>
+      </div>
+    </div>
+    <h1 class="hero-name" id="hero-name" aria-label="Manoj Pawar"><span class="nl" aria-hidden="true">Manoj</span> <span class="nl" aria-hidden="true">Pawar</span></h1>
+  </section>
+
+  <div class="marqs" aria-hidden="true">
+    <div class="marq y" data-marq="1"><div class="mq-track">
+      <span class="mq-item">Not a coder<i class="mq-sep"></i></span><span class="mq-item">Builds with AI<i class="mq-sep"></i></span><span class="mq-item">Gamer for life<i class="mq-sep"></i></span><span class="mq-item">1440<i class="mq-sep"></i></span><span class="mq-item">Phantom<i class="mq-sep"></i></span><span class="mq-item">Lumiere<i class="mq-sep"></i></span><span class="mq-item">Helm<i class="mq-sep"></i></span><span class="mq-item">Based in Bengaluru<i class="mq-sep"></i></span>
+    </div></div>
+    <div class="marq b" data-marq="-1"><div class="mq-track">
+      <span class="mq-item">Dangerous Dave<i class="mq-sep"></i></span><span class="mq-item">Miniclip<i class="mq-sep"></i></span><span class="mq-item">Claw<i class="mq-sep"></i></span><span class="mq-item">Prince of Persia<i class="mq-sep"></i></span><span class="mq-item">GTA<i class="mq-sep"></i></span><span class="mq-item">Assassin's Creed<i class="mq-sep"></i></span><span class="mq-item">CS:GO<i class="mq-sep"></i></span><span class="mq-item">The Witcher 3<i class="mq-sep"></i></span><span class="mq-item">Red Dead Redemption 2<i class="mq-sep"></i></span><span class="mq-item">Elden Ring<i class="mq-sep"></i></span>
+    </div></div>
+  </div>
+
+  <section class="band" id="about" aria-labelledby="about-t">
+    <div class="wrap">
+      <h2 class="t-title" id="about-t" data-reveal>I learn like I play</h2>
+      <p class="story" id="story">Every good game runs on the same loop: learn the rules, find the shortcut, beat the level, then beat whoever is sitting next to you. I've run on that loop for as long as I can remember. Hand me something I've never touched and I'll figure it out, usually by breaking it first.</p>
+
+      <div class="duo">
+        <div data-up>
+          <h3 class="t-h2" data-reveal>Choosing AI over code</h3>
+          <p>I studied business, not computer science, and that was deliberate. I never wanted to spend years learning syntax. I wanted to get very good at the part that's hard to hand off: spotting what's worth building, describing it precisely, and knowing when it's right. AI writes the code. I decide what it does, test it until it holds, and ship it.</p>
+          <p>That's how a business graduate ends up with a habit tracker on his friends' phones, a remote that runs his PC, and his own home screen on his projector.</p>
+        </div>
+        <div data-up>
+          <h3 class="t-h2" data-reveal>New maps</h3>
+          <p>I travel for the same reason I play: the best part is the map you haven't seen yet. Favourite so far:</p>
+          <p class="vietnam" data-reveal>Vietnam.</p>
+          <p class="muted">Next stop undecided. Suggestions welcome.</p>
+        </div>
+      </div>
+
+      <div class="games-h">
+        <div><h3 class="t-h2" data-reveal>Games that shaped me</h3><p class="games-sub" data-up>It started on the family computer with Dangerous Dave. These are the ones that stuck.</p></div>
+        <p data-hover-hint>Point at one to see what it taught me.</p>
+      </div>
+      <ul class="games" id="games"></ul>
+    </div>
+  </section>
+
+  <section class="band" id="skills" aria-labelledby="skills-t" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="t-title" id="skills-t" data-reveal>What I'm good at</h2>
+      <p class="lead" data-up>AI is my main tool. This is what I build with it, and what I bring that it can't.</p>
+
+      <div class="ai" id="ai">
+        <div>
+          <p class="ai-who">What I asked for</p>
+          <p class="ai-prompt" id="ai-prompt" aria-live="polite"></p>
+          <div class="ai-status">
+            <div class="ai-line"><span id="ai-state">Building</span><b id="ai-name">1440</b></div>
+            <div class="ai-steps" id="ai-steps"></div>
+          </div>
+          <div class="ai-tabs" id="ai-tabs" role="group" aria-label="Choose a project"></div>
+        </div>
+        <div class="ai-prev" id="ai-prev"></div>
+      </div>
+
+      <div class="sk" data-stagger>
+        <div>
+          <span class="fig" data-count="4">4</span><span class="fig-l">apps built with AI and in use</span>
+          <h3 class="t-h2">Building with AI</h3>
+          <p>I take an idea from "there should be a tool for this" to a working app. I write the brief, steer Claude through the build, test on real devices and ship. iPhone, Windows, Android TV and the web so far.</p>
+        </div>
+        <div>
+          <span class="fig" data-count="192">192</span><span class="fig-l">leadership action items driven to closure</span>
+          <h3 class="t-h2">Running programs</h3>
+          <p>I run leadership review cadences end to end: agendas, decisions, action items and the follow-up that actually closes them, across 17 forums and more than 60 owners.</p>
+        </div>
+        <div>
+          <span class="fig" data-reveal>Seconds</span><span class="fig-l">for a report that used to take 1 to 2 hours</span>
+          <h3 class="t-h2">Automation and data</h3>
+          <p>Excel VBA, Power BI and AI-built dashboards. I automate whatever repeats. The sales pipeline dashboard I rebuilt is presented to the CEO every week.</p>
+        </div>
+        <div>
+          <span class="fig" data-count="375" data-pre="US$" data-suf="M">US$375M</span><span class="fig-l">acquisition I supported through due diligence</span>
+          <h3 class="t-h2">Working with leaders</h3>
+          <p>I work directly with a CEO and a CTO. I know what a decision-maker needs on one page, and how to get answers out of busy function heads by a deadline.</p>
+        </div>
+      </div>
+      <div class="tools" data-stagger><b>Tools I use most</b><span>Claude</span><span>Excel and VBA</span><span>Power BI</span><span>Supabase</span><span>GitHub</span><span>HubSpot</span><span>SAP Concur</span><span>SharePoint</span><span>Microsoft 365</span></div>
+    </div>
+  </section>
+
+  <section class="band" id="work" aria-labelledby="work-t" style="padding-top:0">
+    <div class="wrap">
+      <div class="work-h">
+        <h2 class="t-title" id="work-t" data-reveal>Seven things I built</h2>
+        <p class="lead" style="margin:0" data-up>All built with AI, all used for real. Open one to see how it works.</p>
+      </div>
+      <p class="swipe-hint">Swipe to see all seven<i></i></p>
+      <div class="stack" id="stack"></div>
+    </div>
+  </section>
+
+  <section class="band" id="experience" aria-labelledby="xp-t" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="t-title" id="xp-t" data-reveal>Five years, four levels</h2>
+      <p class="lead" data-up>All at one company: Mindsprint, a Wipro company, formerly Olam Information Services. Pick a level.</p>
+      <div class="xq" id="xq">
+        <div class="xq-list" id="xq-list" role="tablist" aria-label="Career levels"></div>
+        <div class="xq-card" id="xq-card" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact" aria-labelledby="ct-t">
+    <div class="wrap">
+      <h2 class="t-title" id="ct-t" data-reveal>Let's build something</h2>
+      <p class="lead" data-up>Got a role, a project or a game I should play? Email is the quickest way to reach me.</p>
+      <div class="mail">
+        <a id="mail-link" href="mailto:manojpawr123@gmail.com">manojpawr123@gmail.com</a>
+        <button class="btn" id="copy-mail" type="button">Copy email</button>
+        <a class="btn solid" href="#resume" data-route="resume">Resume</a>
+      </div>
+      <div class="socials" id="socials" data-socials data-stagger></div>
+      <footer class="foot">
+        <span class="made">Developed with <svg viewBox="0 0 7 6" aria-label="love" role="img"><path fill="#ff4d6d" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/></svg> by Manoj Pawar</span>
+        <span class="foot-r"><span class="px" id="clock2"></span><a href="#top" data-go="top">Back to top</a></span>
+      </footer>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PROJECT ================= -->
+<div class="view" id="v-project" aria-live="polite"></div>
+
+<!-- ================= RESUME ================= -->
+<div class="view rv" id="v-resume">
+  <div class="rv-head">
+    <a class="pv-back" href="#" data-home><i></i>Back to the site</a>
+    <div class="acts">
+      <a class="btn blue" id="dl-resume" href="assets/Manoj-Pawar-Resume.pdf" download="Manoj-Pawar-Resume.pdf">Download PDF</a>
+    </div>
+  </div>
+  <article class="cv" id="cv">
+    <header class="cv-h">
+      <h1>Manoj Pawar</h1>
+      <p>Strategy &amp; Operations | Program Management · Bangalore (open to Mumbai, Pune)</p>
+      <p>+91 91767 54822 | <a href="mailto:manojpawr123@gmail.com">manojpawr123@gmail.com</a> | <a href="https://www.linkedin.com/in/maaannoj/">linkedin.com/in/maaannoj</a> | <a href="https://github.com/Maaannoj">github.com/Maaannoj</a></p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>Strategy and operations professional with 5 years at Mindsprint, a Wipro company, working directly for the CEO and now the CTO of its 1,600-person Technology Services business. I run leadership operating rhythms, annual planning and org changes, and build the tools behind them with AI, with no engineering background.</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="cv-co"><b>Mindsprint, a Wipro company (formerly Olam Information Services)</b><span>Dec 2021 – Present</span></div>
+
+      <div class="cv-role"><b>Executive – Organization Performance Management, CTO Office</b><span>Aug 2026 – Present</span></div>
+      <p class="cv-sub">Bangalore · Office of the President &amp; Business Head, Technology Services (1,600+ people)</p>
+      <ul>
+        <li>Run the CTO's 12 recurring leadership reviews end to end, tracked in Helm, a PMO app I built with AI.</li>
+        <li>Led the reporting-structure redesign for 13 teams (about 190 people): aligned 3 senior leaders, got CTO approval and filed 22 changes with HR in 4 weeks.</li>
+        <li>Built the FY27 new-business margin simulation for 13 key accounts, showing the uncovered pipeline needed over twice today's gross margin to hold the EBIT plan, and consolidated the FY27 investment ask.</li>
+        <li>Produced the Q3 Tech &amp; Cybersecurity Town Hall and TechWire newsletter, with the CTO's FY27 strategy slides.</li>
+      </ul>
+
+      <div class="cv-role"><b>Executive – CEO Office, Key Business Initiatives</b><span>Jul 2025 – Jul 2026</span></div>
+      <p class="cv-sub">Chennai</p>
+      <ul>
+        <li>Drove 192 CEO action items across 17 leadership forums and 60+ owners to closure, at a median of 30 days.</li>
+        <li>Point of contact for Wipro's due-diligence data requests in its US$375M acquisition of Mindsprint (May 2026).</li>
+        <li>Ran bi-weekly CEO reviews on 61 ExCo actions with a one-click VBA dashboard by forum, priority and owner.</li>
+        <li>Rebuilt the weekly HubSpot sales pipeline report as a live AI-built CEO dashboard; Finance and HR copied it.</li>
+      </ul>
+
+      <div class="cv-role"><b>Analyst – People &amp; Talent Services, then Legal Ops</b><span>Dec 2021 – Jul 2025</span></div>
+      <p class="cv-sub">Chennai</p>
+      <ul>
+        <li>Raised compliance-training completion from 40% to 90%+ for 14,000+ ofi and Olam Agri staff in 50+ countries.</li>
+        <li>Automated compliance and Legal's gifts-and-entertainment reporting with VBA and AI-built dashboards (1–2 hours to seconds), and moved ofi to a new LMS during the ofi–Olam separation.</li>
+        <li>Onboarded 150+ employees in 6 months and standardised onboarding; promoted in Apr 2023.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projects (built with AI)</h2>
+      <ul>
+        <li><b>1440</b> – habit-tracker iPhone web app (Supabase); database rules lock past days; streaks, XP, friends leaderboard.</li>
+        <li><b>FinTrack</b> – expense tracker with user accounts (Next.js, Postgres, Vercel): budgets, spend calendar, CSV import.</li>
+        <li><b>Phantom</b> – Windows app + iPhone remote (Electron): trackpad, keyboard, media, power; used by 3 flatmates.</li>
+        <li><b>Lumiere</b> – ad-free launcher for a locked Android projector (Java); hosts Mafia Night, a phone-played party game.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <p><b>Strategy &amp; operations:</b> annual planning and budgeting, margin modelling, operating cadence, org design, program management, M&amp;A due diligence, CXO stakeholder management</p>
+      <p><b>Data &amp; tools:</b> Advanced Excel, VBA, Power BI (DAX, Power Query), HubSpot, SAP, SAP Concur, SharePoint</p>
+      <p><b>AI &amp; product building:</b> Claude, prompt design, AI-built web apps and dashboards, GitHub, Supabase, Vercel</p>
+    </section>
+
+    <section>
+      <h2>Education and certifications</h2>
+      <div class="cv-role"><b>Bachelor of Business Administration (BBA), SRM Institute of Science and Technology, Chennai</b><span>2018 – 2021</span></div>
+      <p><b>Certifications:</b> Power BI Desktop (Maven Analytics) · Excel Skills for Business (Macquarie) · Excel VBA (Maven Analytics) · Project Management (365 Careers)</p>
+      <p><b>Awards:</b> Champion of the Year, FY2022 · Best Trailblazer Award, Q2 FY2022 (company-wide)</p>
+      <p><b>Languages:</b> English and Hindi (fluent) · Tamil (conversational)</p>
+    </section>
+  </article>
+</div>
+
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screen preview">
+  <div class="lb-stage" id="lb-stage"></div>
+  <button class="lb-x" id="lb-x" type="button" aria-label="Close"></button>
+  <button class="lb-p" id="lb-p" type="button" aria-label="Previous screen"><i></i></button>
+  <button class="lb-n" id="lb-n" type="button" aria-label="Next screen"><i></i></button>
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toast-t"></span></div>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 1h1v1H4zM3 2h3v1H3zM2 3h5v1H2zM1 4h7v1H1zM3 5h3v3H3z"/></svg></button>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/content.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
