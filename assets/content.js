@@ -274,7 +274,7 @@ window.XP = [
     pts: ['Ran the CEO\'s key business initiatives across 17 leadership forums, closing 192 action items with 60+ owners.', 'Point of contact for Wipro\'s due-diligence data during its US$375M acquisition of Mindsprint.', 'Rebuilt the weekly sales pipeline report as a live AI-built dashboard that\'s presented to the CEO every week.'] },
   { lvl: 'Level 4', when: 'Aug 2026 to now', role: 'Executive, Organization Performance Management', where: 'CTO Office, Bengaluru',
     stats: [[12, '', '', 'recurring leadership reviews I run'], [190, '', '', 'people moved in a reporting redesign']],
-    pts: ['Moved at the CEO\'s request to the CTO Office. I run the CTO\'s 12 recurring leadership reviews end to end, tracked in Helm, a tool I built.', 'Led the reporting-structure redesign for 13 teams: aligned 3 senior leaders and filed 22 changes with HR in 4 weeks.', 'Built the FY27 new-business margin simulation and the investment ask, and produced the Q3 Tech and Cybersecurity Town Hall.'] }
+    pts: ['Moved at the CEO\'s request to the CTO Office. I run the CTO\'s 12 recurring leadership reviews end to end, and built Helm, the office\'s project tracker.', 'Led the reporting-structure redesign for 13 teams: aligned 3 senior leaders and filed 22 changes with HR in 4 weeks.', 'Built the FY27 new-business margin model and ran the FY27 investment ask for a 1,600-person technology business.'] }
 ];
 
 window.PROMPTS = [

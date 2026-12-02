@@ -190,7 +190,7 @@ const pal = () => root.getAttribute('data-pal') || 'blue';
 const COL = { y: '#ffd43b', t: '#6f7cff' };
 function syncColors() {
   COL.y = cssv('--yellow') || COL.y; COL.t = cssv('--trail') || COL.t;
-  const meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.setAttribute('content', cssv('--hero') || '#1d2bd6');
+  const meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.setAttribute('content', cssv('--hero') || '#d7192e');
   $$('#pal-pop [data-pal]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pal === pal())));
 }
 function setPal(k) {
@@ -677,7 +677,7 @@ function show(route) {
   if (!route) {
     views.home.classList.add('on');
     views.project.innerHTML = '';
-    meta && meta.setAttribute('content', cssv('--hero') || '#1d2bd6');
+    meta && meta.setAttribute('content', cssv('--hero') || '#d7192e');
     document.title = 'Manoj Pawar';
   } else if (route === 'resume') {
     views.resume.classList.add('on');
